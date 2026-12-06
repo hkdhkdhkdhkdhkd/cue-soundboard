@@ -26,14 +26,16 @@
 npm install
 npm run dev
 npm run build
-npm run dist:mac   # 或 dist:win
+npm run build:mac   # 或 build:win
 ```
 
 ## 发布新版本
 
 1. 更新 `package.json` 版本号与 `src/shared/changelog.ts`
-2. 提交后打标签并推送：`git tag v1.3.1 && git push origin v1.3.1`
-3. GitHub Actions 会自动构建并创建 Release
+2. 执行 `npm run build:mac` / `npm run build:win` 生成安装包
+3. 在 GitHub 创建 `vX.Y.Z` 标签的 Release，上传 `release/` 下的 `.dmg` 与 `.exe`
+
+软件内「设置 → 关于 → 检查更新」会读取本仓库的最新 Release。
 
 ## 许可
 
