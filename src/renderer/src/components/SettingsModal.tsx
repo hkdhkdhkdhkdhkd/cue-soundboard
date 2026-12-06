@@ -161,6 +161,7 @@ export function SettingsModal({
     const result = await window.cue.downloadUpdate({
       url: updateInfo.url,
       fileName: updateInfo.fileName,
+      size: updateInfo.size,
       sha256: updateInfo.sha256
     })
     if (!result.ok || !result.path) {

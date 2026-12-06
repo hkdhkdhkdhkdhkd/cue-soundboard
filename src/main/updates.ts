@@ -118,8 +118,8 @@ function parseGithubRelease(data: Record<string, unknown>): UpdateInfo | null {
   const body = typeof data.body === 'string' ? data.body : ''
   const notes = body
     .split('\n')
-    .map((line) => line.replace(/^[-*]\s*/, '').trim())
-    .filter(Boolean)
+    .filter((line) => /^\s*[-*]\s+\S/.test(line))
+    .map((line) => line.replace(/^\s*[-*]\s+/, '').trim())
     .slice(0, 12)
 
   return {
@@ -129,7 +129,8 @@ function parseGithubRelease(data: Record<string, unknown>): UpdateInfo | null {
     // The API asset URL redirects to release-assets.githubusercontent.com, which stays
     // reachable on networks where github.com itself is blocked.
     url: assertHttpUrl(assetApiUrl || assetWebUrl)?.toString(),
-    fileName: typeof asset?.name === 'string' ? asset.name : undefined
+    fileName: typeof asset?.name === 'string' ? asset.name : undefined,
+    size: typeof asset?.size === 'number' ? asset.size : undefined
   }
 }
 
@@ -216,7 +217,7 @@ export async function downloadUpdate(
     return { ok: false, error: response ? `http-${response.status}` : 'network' }
   }
 
-  const total = Number(response.headers.get('content-length') ?? 0)
+  const total = Number(response.headers.get('content-length') ?? 0) || request.size || 0
   if (total > MAX_UPDATE_BYTES) return { ok: false, error: 'too-large' }
 
   const disposition = response.headers.get('content-disposition') ?? ''

@@ -6,6 +6,14 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: '1.3.2',
+    date: '2026-12-06',
+    changes: [
+      { zh: '下载更新时显示准确进度', en: 'Accurate progress while downloading updates' },
+      { zh: '更新说明只保留正文条目，更清爽', en: 'Cleaner update notes without markdown noise' }
+    ]
+  },
+  {
     version: '1.3.1',
     date: '2026-12-06',
     changes: [
