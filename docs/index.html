@@ -713,6 +713,464 @@
           display: none;
         }
       }
+
+      /* —— Premium polish —— */
+      ::selection {
+        background: rgba(10, 132, 255, 0.18);
+      }
+
+      html {
+        scroll-padding-top: 84px;
+      }
+
+      body {
+        background: var(--bg);
+      }
+
+      html[data-theme='dark'] body {
+        background: #050506;
+      }
+
+      .hero {
+        position: relative;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        z-index: 0;
+        top: -180px;
+        left: 50%;
+        width: min(1180px, 100vw);
+        height: 760px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        background:
+          radial-gradient(520px 320px at 30% 42%, rgba(10, 132, 255, 0.13), transparent 70%),
+          radial-gradient(460px 300px at 70% 34%, rgba(191, 90, 242, 0.09), transparent 72%);
+        filter: blur(34px);
+      }
+
+      html[data-theme='dark'] .hero::before {
+        background:
+          radial-gradient(520px 320px at 30% 42%, rgba(41, 151, 255, 0.2), transparent 70%),
+          radial-gradient(460px 300px at 70% 34%, rgba(191, 90, 242, 0.15), transparent 72%);
+      }
+
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        background: color-mix(in srgb, var(--bg) 72%, transparent);
+        backdrop-filter: blur(26px) saturate(180%);
+        -webkit-backdrop-filter: blur(26px) saturate(180%);
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+      }
+
+      .nav {
+        height: 64px;
+      }
+
+      .brand img {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .brand span {
+        font-size: 15px;
+        letter-spacing: -0.012em;
+      }
+
+      .nav-links {
+        gap: 4px;
+        font-size: 12.5px;
+      }
+
+      .nav-links a {
+        padding: 7px 12px;
+        border-radius: 999px;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+
+      .nav-links a:hover {
+        background: var(--fill);
+        color: var(--text);
+      }
+
+      .theme-toggle {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--card) 72%, transparent);
+        backdrop-filter: blur(12px);
+      }
+
+      .hero {
+        gap: 64px;
+        padding: 96px 0 76px;
+      }
+
+      .eyebrow {
+        padding: 6px 12px;
+        background: color-mix(in srgb, var(--card) 74%, transparent);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+      }
+
+      h1 {
+        margin-top: 22px;
+        font-size: clamp(42px, 5vw, 66px);
+        line-height: 1.03;
+        letter-spacing: -0.045em;
+      }
+
+      .gradient-text {
+        background: linear-gradient(96deg, #0071e3 4%, #5e5ce6 52%, #bf5af2 96%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      html[data-theme='dark'] .gradient-text {
+        background: linear-gradient(96deg, #2997ff 4%, #7d7aff 52%, #d67cff 96%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      .lede {
+        max-width: 480px;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 12px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, #0a84ff, #0066d6);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 16px 32px -16px rgba(0, 113, 227, 0.8);
+      }
+
+      html[data-theme='dark'] .btn-primary {
+        background: linear-gradient(180deg, #0a84ff, #0a63c9);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 20px 40px -18px rgba(0, 113, 227, 0.9);
+      }
+
+      .btn-ghost {
+        background: color-mix(in srgb, var(--card) 74%, transparent);
+        border-color: var(--line);
+        color: var(--text);
+        backdrop-filter: blur(12px);
+      }
+
+      .btn-ghost:hover {
+        background: var(--card);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 26px;
+        font-size: 11.5px;
+        color: var(--text-3);
+      }
+
+      .hero-meta span {
+        position: relative;
+        padding-left: 13px;
+      }
+
+      .hero-meta span::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.4;
+        transform: translateY(-50%);
+      }
+
+      .hero-meta span:first-child {
+        padding-left: 0;
+      }
+
+      .hero-meta span:first-child::before {
+        display: none;
+      }
+
+      .hero > .app-shot {
+        position: relative;
+        border-radius: 18px;
+        box-shadow: 0 60px 120px -52px rgba(0, 0, 0, 0.55),
+          0 0 0 1px color-mix(in srgb, var(--line) 85%, transparent);
+        transform: perspective(1600px) rotateX(2deg) rotateY(-4deg);
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+      }
+
+      .hero > .app-shot:hover {
+        transform: perspective(1600px) rotateX(0) rotateY(0) translateY(-4px);
+        box-shadow: 0 70px 130px -54px rgba(0, 0, 0, 0.6),
+          0 0 0 1px color-mix(in srgb, var(--line) 85%, transparent);
+      }
+
+      .hero > .app-shot::after {
+        content: '';
+        position: absolute;
+        inset: -16% -10% -24%;
+        z-index: -1;
+        background: radial-gradient(closest-side, rgba(10, 132, 255, 0.32), transparent 72%);
+        filter: blur(46px);
+        opacity: 0.65;
+        pointer-events: none;
+      }
+
+      section {
+        padding: 66px 0;
+      }
+
+      .section-head {
+        max-width: 620px;
+        margin-bottom: 34px;
+      }
+
+      #features .section-head::before,
+      .download-band .section-head::before {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 10.5px;
+        font-weight: 650;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+        content: 'FEATURES';
+      }
+
+      .download-band .section-head::before {
+        content: 'DOWNLOAD';
+        color: #7fb3ff;
+      }
+
+      .section-head h2 {
+        font-size: clamp(28px, 3.2vw, 40px);
+      }
+
+      .section-head p {
+        margin-top: 12px;
+        font-size: 14.5px;
+      }
+
+      .features {
+        gap: 16px;
+      }
+
+      .feature {
+        padding: 24px 22px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, transparent), var(--card));
+        border-color: color-mix(in srgb, var(--line) 85%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .feature:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+        box-shadow: 0 26px 50px -32px rgba(0, 0, 0, 0.45);
+      }
+
+      .feature-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: linear-gradient(180deg, rgba(10, 132, 255, 0.14), rgba(88, 86, 214, 0.14));
+        color: var(--accent);
+        margin-bottom: 15px;
+      }
+
+      .feature h3 {
+        font-size: 14.5px;
+      }
+
+      .feature p {
+        margin-top: 7px;
+        font-size: 12.5px;
+      }
+
+      .download-band {
+        padding: 30px 0 56px;
+        background: transparent;
+        border: 0;
+      }
+
+      .download-band > section {
+        width: min(1160px, calc(100vw - 36px));
+        margin: 0 auto;
+        padding: 54px 0;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background:
+          radial-gradient(700px 340px at 16% 0%, rgba(10, 132, 255, 0.34), transparent 66%),
+          radial-gradient(620px 320px at 88% 8%, rgba(191, 90, 242, 0.2), transparent 70%),
+          linear-gradient(180deg, #101016, #08080c);
+        box-shadow: 0 50px 100px -62px rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+
+      .download-band .section-head h2 {
+        color: #f5f5f7;
+      }
+
+      .download-band .wrap {
+        width: min(1040px, calc(100% - 56px));
+      }
+
+      .download-band .section-head p {
+        color: rgba(235, 235, 245, 0.6);
+      }
+
+      .download-band .version-line {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .download-card {
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.055);
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(16px);
+      }
+
+      .download-card .platform {
+        color: #f5f5f7;
+      }
+
+      .download-card .req {
+        color: rgba(235, 235, 245, 0.48);
+      }
+
+      .download-card .btn-primary {
+        background: #f5f5f7;
+        color: #0b0b0d;
+        box-shadow: 0 14px 28px -16px rgba(255, 255, 255, 0.4);
+      }
+
+      html[data-theme='dark'] .download-card .btn-primary {
+        background: #f5f5f7;
+        color: #0b0b0d;
+        box-shadow: 0 14px 28px -16px rgba(255, 255, 255, 0.4);
+      }
+
+      .download-card .btn-primary:hover {
+        background: #ffffff;
+        box-shadow: 0 18px 34px -16px rgba(255, 255, 255, 0.5);
+      }
+
+      .download-card .btn-ghost {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.16);
+        color: #f5f5f7;
+      }
+
+      .download-card .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .mirror-link {
+        margin-top: 12px;
+        color: rgba(235, 235, 245, 0.44);
+      }
+
+      .mirror-link:hover {
+        color: #ffffff;
+      }
+
+      .download-note {
+        margin-top: 20px;
+        color: rgba(235, 235, 245, 0.42);
+      }
+
+      .download-note a {
+        color: #7fb3ff;
+      }
+
+      .author-card {
+        padding: 28px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, transparent), var(--card));
+      }
+
+      .avatar {
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent),
+          0 16px 32px -20px rgba(10, 132, 255, 0.6);
+      }
+
+      footer {
+        padding: 26px 0;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--text-3);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero > div:first-child,
+        .hero > .app-shot {
+          animation: cueFade 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .hero > .app-shot {
+          animation-delay: 0.12s;
+        }
+
+        @keyframes cueFade {
+          from {
+            opacity: 0;
+            translate: 0 14px;
+          }
+          to {
+            opacity: 1;
+            translate: 0 0;
+          }
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          padding: 56px 0 48px;
+          gap: 40px;
+        }
+
+        .hero > .app-shot {
+          transform: none;
+        }
+
+        .download-band > section {
+          padding: 40px 0;
+          border-radius: 24px;
+        }
+      }
     </style>
     <script>
       ;(function () {
@@ -739,9 +1197,6 @@
           <a href="#features">功能</a>
           <a href="#download">下载</a>
           <a href="#author">关于</a>
-          <a href="https://github.com/hkdhkdhkdhkdhkd/cue-soundboard" target="_blank" rel="noreferrer"
-            >GitHub</a
-          >
         </nav>
         <button class="theme-toggle" id="theme-toggle" aria-label="切换主题">◐</button>
       </div>
@@ -944,11 +1399,7 @@
               </div>
             </div>
             <p class="download-note">
-              也可以前往
-              <a href="https://github.com/hkdhkdhkdhkdhkd/cue-soundboard/releases" target="_blank" rel="noreferrer"
-                >GitHub Releases</a
-              >
-              查看全部版本与更新记录。软件内置更新，可在「设置 → 关于」中检查。加速镜像由第三方提供，安装包 SHA-256 见 Release 说明。
+              安装包内置更新，可在「设置 → 关于」中检查新版本。加速镜像由第三方提供，安装包 SHA-256 见发布说明。
             </p>
           </div>
         </section>
@@ -966,9 +1417,6 @@
             <div class="author-links">
               <a class="btn btn-primary" href="https://v.douyin.com/m4IlhKdTqsc/" target="_blank" rel="noreferrer"
                 >抖音 · @郝科东</a
-              >
-              <a class="btn btn-ghost" href="https://github.com/hkdhkdhkdhkdhkd" target="_blank" rel="noreferrer"
-                >GitHub</a
               >
             </div>
           </div>
