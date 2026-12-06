@@ -160,6 +160,7 @@ export function SettingsModal({
     setUpdateProgress(0)
     const result = await window.cue.downloadUpdate({
       url: updateInfo.url,
+      fileName: updateInfo.fileName,
       sha256: updateInfo.sha256
     })
     if (!result.ok || !result.path) {

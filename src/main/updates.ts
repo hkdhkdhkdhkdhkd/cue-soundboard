@@ -112,7 +112,9 @@ function parseGithubRelease(data: Record<string, unknown>): UpdateInfo | null {
     const assetName = typeof item.name === 'string' ? item.name.toLowerCase() : ''
     return extensions.some((extension) => assetName.endsWith(extension))
   })
-  const assetUrl = typeof asset?.browser_download_url === 'string' ? asset.browser_download_url : ''
+  const assetApiUrl = typeof asset?.url === 'string' ? asset.url : ''
+  const assetWebUrl =
+    typeof asset?.browser_download_url === 'string' ? asset.browser_download_url : ''
   const body = typeof data.body === 'string' ? data.body : ''
   const notes = body
     .split('\n')
@@ -124,7 +126,10 @@ function parseGithubRelease(data: Record<string, unknown>): UpdateInfo | null {
     version,
     date: typeof data.published_at === 'string' ? data.published_at.slice(0, 10) : undefined,
     notes: notes.length > 0 ? notes : undefined,
-    url: assetUrl ? assertHttpUrl(assetUrl)?.toString() : undefined
+    // The API asset URL redirects to release-assets.githubusercontent.com, which stays
+    // reachable on networks where github.com itself is blocked.
+    url: assertHttpUrl(assetApiUrl || assetWebUrl)?.toString(),
+    fileName: typeof asset?.name === 'string' ? asset.name : undefined
   }
 }
 
@@ -201,7 +206,12 @@ export async function downloadUpdate(
   const url = assertHttpUrl(String(request?.url ?? ''))
   if (!url) return { ok: false, error: 'invalid-url' }
 
-  const response = await net.fetch(url.toString()).catch(() => null)
+  const response = await net.fetch(
+    url.toString(),
+    url.hostname === 'api.github.com'
+      ? { headers: { accept: 'application/octet-stream' } }
+      : undefined
+  ).catch(() => null)
   if (!response || !response.ok || !response.body) {
     return { ok: false, error: response ? `http-${response.status}` : 'network' }
   }
@@ -209,7 +219,10 @@ export async function downloadUpdate(
   const total = Number(response.headers.get('content-length') ?? 0)
   if (total > MAX_UPDATE_BYTES) return { ok: false, error: 'too-large' }
 
-  const baseName = path.basename(url.pathname).replace(/[^\w.\- ]+/g, '_').slice(-120)
+  const disposition = response.headers.get('content-disposition') ?? ''
+  const dispositionName = /filename="?([^";]+)"?/i.exec(disposition)?.[1]
+  const sourceName = request.fileName?.trim() || dispositionName || path.basename(url.pathname)
+  const baseName = sourceName.replace(/[^\w.\- ]+/g, '_').slice(-120)
   const fileName = `${Date.now()}-${baseName || 'Cue-update'}`
   const dir = updatesDir()
   const target = path.join(dir, fileName)

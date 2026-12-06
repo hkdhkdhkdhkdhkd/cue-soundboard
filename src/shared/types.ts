@@ -105,6 +105,7 @@ export interface UpdateInfo {
   date?: string
   notes?: string[] | Record<string, string[]>
   url?: string
+  fileName?: string
   sha256?: string
 }
 
@@ -123,6 +124,7 @@ export interface UpdateProgress {
 
 export interface UpdateDownloadRequest {
   url: string
+  fileName?: string
   sha256?: string
 }
 

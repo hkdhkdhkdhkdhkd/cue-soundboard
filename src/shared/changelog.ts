@@ -6,6 +6,14 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: '1.3.1',
+    date: '2026-12-06',
+    changes: [
+      { zh: '修复部分网络下 GitHub Releases 更新下载失败的问题', en: 'Fixed update downloads failing on some networks with GitHub Releases' },
+      { zh: '安装包文件名与下载页同步更新', en: 'Installer file names now match the download page' }
+    ]
+  },
+  {
     version: '1.3.0',
     date: '2026-12-06',
     changes: [
